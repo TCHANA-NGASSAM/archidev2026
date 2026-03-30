@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Ajouter un article</h1>
+
+    {{ form_start(monFormulaire) }}
+        {{ form_widget(monFormulaire) }}
+        <button type="submit" class="btn">Enregistrer</button>
+    {{ form_end(monFormulaire) }}
+{% endblock %}

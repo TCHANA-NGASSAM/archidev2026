@@ -10,15 +10,59 @@
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
     <body>
+        <header>
+        <h1>My SITE WEB</h1>
+
+            <ul>
+                    <li> <a>  Accueil</li>
+                    <li>   article</li>
+            </ul>
+            
+        <header/>
         {% block body %}{% endblock %}
+
+
+        {# templates/article/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Liste des articles</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Date de création</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for article in articles %}
+            <tr>
+                <td>{{ article.id }}</td>
+                <td>{{ article.title }}</td>
+                <td>{{ article.created ? article.created|date('d/m/Y H:i') : '' }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">Aucun article trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_article_new') }}">Créer un nouvel article</a>
+{% endblock %}
+
+
+        <footer> 
+            <ul>
+                <li> Mention legale</li>
+                <li>  Article</li>
+            </ul>
+        
+        </footer>
     </body>
 </html>
